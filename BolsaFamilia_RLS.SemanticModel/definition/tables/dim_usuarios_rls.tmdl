@@ -1,0 +1,47 @@
+table dim_usuarios_rls
+	lineageTag: 88f1013e-b863-4dc9-8675-990a0389df9f
+
+	column email_usuario
+		dataType: string
+		lineageTag: 348b4fad-1ca4-4474-8788-d01ab3c420a5
+		summarizeBy: none
+		sourceColumn: email_usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao_permitida
+		dataType: string
+		lineageTag: 5b6bb443-b8a2-4eaf-9b6e-33fb11deecdc
+		summarizeBy: none
+		sourceColumn: regiao_permitida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_usuarios_rls = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(
+				        {
+				            {"gestor.norte@ministerio.br", "Norte"},
+				            {"gestor.nordeste@ministerio.br", "Nordeste"},
+				            {"gestor.centroeste@ministerio.br", "Centro-Oeste"},
+				            {"gestor.sudeste@ministerio.br", "Sudeste"},
+				            {"gestor.sul@ministerio.br", "Sul"}
+				        },
+				        {"email_usuario", "regiao_permitida"}
+				    ),
+				    TipoAlterado = Table.TransformColumnTypes(
+				        Fonte,
+				        {
+				            {"email_usuario", type text},
+				            {"regiao_permitida", type text}
+				        }
+				    )
+				in
+				    TipoAlterado
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

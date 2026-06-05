@@ -1,0 +1,146 @@
+table amostra_bolsa
+	lineageTag: 851054e2-3468-4cef-a064-a9ae41e6a454
+
+	measure 'Total Repasses' =
+			
+			SUM(amostra_bolsa[VALOR PARCELA])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1bc69c67-d4ca-430f-9d0e-e936e1af4d74
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Beneficiarios' =
+			
+			DISTINCTCOUNT(amostra_bolsa[NIS FAVORECIDO])
+		formatString: 0
+		lineageTag: 1e80fa7b-5e6d-427c-ba2d-3d6b2ea30fd3
+
+	measure 'Total Municipios' =
+			
+			DISTINCTCOUNT(amostra_bolsa[NOME MUNICÍPIO])
+		formatString: 0
+		lineageTag: 50cd7bb8-e7f3-4ce4-9113-86358980496d
+
+	measure 'Ticket Medio' =
+			
+			AVERAGE(amostra_bolsa[VALOR PARCELA])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 80c28094-3186-4b1f-b1ab-1f136dc1c19d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column 'MÊS COMPETÊNCIA'
+		dataType: string
+		lineageTag: 1f1106bd-148f-40c1-b865-3c0324f5c164
+		summarizeBy: none
+		sourceColumn: MÊS COMPETÊNCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 01d469b2-e8f9-473b-8f9d-7484d243bf63
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CÓDIGO MUNICÍPIO SIAFI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a08ada4-10a2-4a47-b62f-0e43f509688b
+		summarizeBy: sum
+		sourceColumn: CÓDIGO MUNICÍPIO SIAFI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME MUNICÍPIO'
+		dataType: string
+		lineageTag: d90db624-f0a1-4395-94e6-97fc137db0d6
+		summarizeBy: none
+		sourceColumn: NOME MUNICÍPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CPF FAVORECIDO'
+		dataType: string
+		lineageTag: 290e18e8-22a5-45d2-943d-ed21c5317b62
+		summarizeBy: none
+		sourceColumn: CPF FAVORECIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NIS FAVORECIDO'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c19896f-02ff-4d73-abf0-722fd6419499
+		summarizeBy: sum
+		sourceColumn: NIS FAVORECIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOME FAVORECIDO'
+		dataType: string
+		lineageTag: 927d0ce0-68e4-4ac4-b8cd-5d345500e177
+		summarizeBy: none
+		sourceColumn: NOME FAVORECIDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VALOR PARCELA (original)'
+		dataType: double
+		lineageTag: e4fa64e1-b207-42a0-820f-10950c722186
+		summarizeBy: sum
+		sourceColumn: VALOR PARCELA (original)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANO
+		dataType: string
+		lineageTag: 0f616854-53ae-43ea-bd35-a89363869f8b
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: string
+		lineageTag: 1766265d-398d-44e3-8ab3-69ba876ef94d
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VALOR PARCELA'
+		dataType: double
+		lineageTag: 9e5cdca3-917d-4245-b1c0-870f0f6c8021
+		summarizeBy: sum
+		sourceColumn: VALOR PARCELA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition amostra_bolsa = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\Downloads\amostra_bolsa.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MÊS COMPETÊNCIA", type text}, {"UF", type text}, {"CÓDIGO MUNICÍPIO SIAFI", Int64.Type}, {"NOME MUNICÍPIO", type text}, {"CPF FAVORECIDO", type text}, {"NIS FAVORECIDO", Int64.Type}, {"NOME FAVORECIDO", type text}, {"VALOR PARCELA", type number}}),
+				    #"Inserted First Characters" = Table.AddColumn(#"Changed Type", "First Characters", each Text.Start([MÊS COMPETÊNCIA], 4), type text),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted First Characters",{{"First Characters", "ANO"}}),
+				    #"Inserted Last Characters" = Table.AddColumn(#"Renamed Columns", "Last Characters", each Text.End([MÊS COMPETÊNCIA], 2), type text),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Inserted Last Characters",{{"Last Characters", "MES"}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Renamed Columns1", {{"VALOR PARCELA", type number}}, "pt-BR"),
+				    #"Inserted Division" = Table.AddColumn(#"Changed Type with Locale", "Division", each [VALOR PARCELA] / 100, type number),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Division",{{"Division", "VALOR PARCELA"}, {"VALOR PARCELA", "VALOR PARCELA (original)"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

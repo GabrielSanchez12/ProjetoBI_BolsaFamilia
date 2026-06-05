@@ -1,0 +1,7 @@
+role Gestor_CentroOeste
+	modelPermission: read
+
+	tablePermission dim_regioes = [Regiao] == "Centro-Oeste"
+
+	annotation PBI_Id = 2338a33266a940fba1816d7633ceab05
+

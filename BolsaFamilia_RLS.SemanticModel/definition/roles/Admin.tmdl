@@ -1,0 +1,7 @@
+role Admin
+	modelPermission: read
+
+	tablePermission dim_regioes
+
+	annotation PBI_Id = 1ee0b3fa03ea432d8526d9a1c9577ef2
+

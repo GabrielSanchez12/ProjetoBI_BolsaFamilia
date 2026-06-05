@@ -1,0 +1,7 @@
+role Gestor_Regional_Dinamico
+	modelPermission: read
+
+	tablePermission dim_usuarios_rls = [email_usuario] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = 8b89b13259de4499bfcae57334a4e581
+

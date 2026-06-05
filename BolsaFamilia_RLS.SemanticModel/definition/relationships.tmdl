@@ -1,0 +1,8 @@
+relationship AutoDetected_0000ba02-b63b-432c-8331-39adc283a2f3
+	fromColumn: amostra_bolsa.UF
+	toColumn: dim_regioes.UF
+
+relationship 9329e9da-e99e-746a-d81b-2f025550af88
+	fromColumn: dim_regioes.Regiao
+	toColumn: dim_usuarios_rls.regiao_permitida
+

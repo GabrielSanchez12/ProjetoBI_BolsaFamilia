@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 826,
+            "y": 41.25
+          },
+          "nodeIndex": "amostra_bolsa",
+          "nodeLineageTag": "851054e2-3468-4cef-a064-a9ae41e6a454",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 423,
+            "y": 484.75
+          },
+          "nodeIndex": "dim_regioes",
+          "nodeLineageTag": "e017720f-63b0-410c-bc17-53b56fa28cb8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 108,
+            "y": 62.75
+          },
+          "nodeIndex": "dim_usuarios_rls",
+          "nodeLineageTag": "88f1013e-b863-4dc9-8675-990a0389df9f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
