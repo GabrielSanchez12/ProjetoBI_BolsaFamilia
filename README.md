@@ -8,7 +8,51 @@ Este projeto foi desenvolvido como trabalho em sala de aula de Business Intellig
 
 Foi utilizada a base de dados de pagamentos do Programa Bolsa Família disponibilizada pelo professor para a atividade.
 
-## 3. Dashboard
+## 3. Relacionamentos
+
+### Relacionamento 1
+
+amostra_bolsa[UF] → dim_regioes[UF]
+
+Cardinalidade: Muitos para Um (*:1)
+
+Direção de filtro: Única
+
+### Relacionamento 2
+
+dim_regioes[Regiao] → dim_usuarios_rls[regiao_permitida]
+
+Cardinalidade: Muitos para Um (*:1)
+
+Direção de filtro: Única
+
+## 4. Medidas DAX
+
+### Total Repasses
+
+Total Repasses =
+
+SUM(amostra_bolsa[VALOR PARCELA])
+
+### Total Beneficiários
+
+Total Beneficiarios =
+
+DISTINCTCOUNT(amostra_bolsa[NIS FAVORECIDO])
+
+### Total Municípios
+
+Total Municipios =
+
+DISTINCTCOUNT(amostra_bolsa[NOME MUNICÍPIO])
+
+### Ticket Média
+
+Ticket Media =
+
+AVERAGE(amostra_bolsa[VALOR PARCELA])
+
+## 5. Dashboard
 
 ### Página 1 — Visão Geral Nacional
 
@@ -37,7 +81,7 @@ Visualizações:
 * Top 10 municípios por valor de repasse
 * Segmentação por região
 
-## 4. Implementação do RLS
+## 6. Implementação do RLS
 
 ### RLS Estático
 
@@ -70,7 +114,7 @@ Filtro aplicado:
 
 O acesso é definido automaticamente de acordo com o e-mail do usuário autenticado.
 
-## 5. Testes Realizados
+## 7. Testes Realizados
 
 Foram realizados testes utilizando:
 
